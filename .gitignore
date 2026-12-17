@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local runtime data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+
+# Datasets & large generated artifacts
+app/data/*
+!app/data/.gitkeep
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+app/models/*/cv_scores.csv
+artifacts/
+
+# IDE, agent tooling & OS
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

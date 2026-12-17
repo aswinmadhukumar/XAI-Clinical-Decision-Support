@@ -1,0 +1,115 @@
+{
+  "feature_order": [
+    "age",
+    "sex",
+    "trestbps",
+    "chol",
+    "fbs",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "ca",
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+  ],
+  "features": {
+    "age": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 29.0,
+      "train_max": 77.0,
+      "train_median": 56.0
+    },
+    "sex": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 1.0
+    },
+    "trestbps": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 94.0,
+      "train_max": 200.0,
+      "train_median": 130.0
+    },
+    "chol": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 126.0,
+      "train_max": 564.0,
+      "train_median": 244.5
+    },
+    "fbs": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.0
+    },
+    "thalach": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 71.0,
+      "train_max": 202.0,
+      "train_median": 153.5
+    },
+    "exang": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.0,
+      "train_max": 1.0,
+      "train_median": 0.0
+    },
+    "oldpeak": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.0,
+      "train_max": 6.2,
+      "train_median": 0.8
+    },
+    "ca": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.0,
+      "train_max": 3.0,
+      "train_median": 0.0
+    },
+    "cp": {
+      "type": "categorical",
+      "categories": [
+        "1.0",
+        "2.0",
+        "3.0",
+        "4.0"
+      ]
+    },
+    "restecg": {
+      "type": "categorical",
+      "categories": [
+        "0.0",
+        "1.0",
+        "2.0"
+      ]
+    },
+    "slope": {
+      "type": "categorical",
+      "categories": [
+        "1.0",
+        "2.0",
+        "3.0"
+      ]
+    },
+    "thal": {
+      "type": "categorical",
+      "categories": [
+        "3.0",
+        "6.0",
+        "7.0"
+      ]
+    }
+  }
+}

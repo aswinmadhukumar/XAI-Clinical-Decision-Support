@@ -1,0 +1,33 @@
+[client]
+showSidebarNavigation = true
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 5
+
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#f7f8fa"
+secondaryBackgroundColor = "#eef2f3"
+textColor = "#0f172a"
+linkColor = "#0f766e"
+linkUnderline = false
+borderColor = "#e5e7eb"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "999px"
+# Body text in Inter, headings in Montserrat (both from Google Fonts; falls back to the system sans-serif
+# when offline). core/ui.py puts Coolvetica first in the heading stack, so it is used if installed locally.
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Montserrat:https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+metricValueFontWeight = 700
+dataframeHeaderBackgroundColor = "#f3f5f7"
+chartCategoricalColors = ["#0f766e", "#0ea5e9", "#f59e0b", "#e11d48", "#6366f1", "#84cc16", "#64748b", "#14b8a6", "#f97316", "#a855f7"]
+
+[theme.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f7"
+borderColor = "#eceef1"

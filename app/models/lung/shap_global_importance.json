@@ -1,0 +1,68 @@
+{
+  "task": "lung",
+  "samples_explained": 56,
+  "background_samples": 100,
+  "base_value": 0.6927293642144156,
+  "feature_importance": [
+    {
+      "feature": "ALLERGY",
+      "mean_abs_shap": 0.08033784119089837
+    },
+    {
+      "feature": "CHRONIC DISEASE",
+      "mean_abs_shap": 0.06849266199499252
+    },
+    {
+      "feature": "ALCOHOL CONSUMING",
+      "mean_abs_shap": 0.06468753485287652
+    },
+    {
+      "feature": "PEER_PRESSURE",
+      "mean_abs_shap": 0.058924960411292845
+    },
+    {
+      "feature": "SWALLOWING DIFFICULTY",
+      "mean_abs_shap": 0.05779158669932133
+    },
+    {
+      "feature": "FATIGUE",
+      "mean_abs_shap": 0.05521818169907259
+    },
+    {
+      "feature": "YELLOW_FINGERS",
+      "mean_abs_shap": 0.052141303877051605
+    },
+    {
+      "feature": "ANXIETY",
+      "mean_abs_shap": 0.04653155882087603
+    },
+    {
+      "feature": "COUGHING",
+      "mean_abs_shap": 0.04363370426524581
+    },
+    {
+      "feature": "WHEEZING",
+      "mean_abs_shap": 0.037548743905093725
+    },
+    {
+      "feature": "CHEST PAIN",
+      "mean_abs_shap": 0.03346582604049483
+    },
+    {
+      "feature": "SHORTNESS OF BREATH",
+      "mean_abs_shap": 0.02650690124802247
+    },
+    {
+      "feature": "SMOKING",
+      "mean_abs_shap": 0.021243076308212937
+    },
+    {
+      "feature": "AGE",
+      "mean_abs_shap": 0.012748491748085502
+    },
+    {
+      "feature": "GENDER",
+      "mean_abs_shap": 0.0009847677852403932
+    }
+  ]
+}

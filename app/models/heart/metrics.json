@@ -1,0 +1,267 @@
+{
+  "task": "heart",
+  "target": "target",
+  "target_meaning": "target = 1: num in 1-4 (angiographic disease present) in the Cleveland data",
+  "feature_order": [
+    "age",
+    "sex",
+    "trestbps",
+    "chol",
+    "fbs",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "ca",
+    "cp",
+    "restecg",
+    "slope",
+    "thal"
+  ],
+  "created_utc": "2026-12-12T17:12:28+00:00",
+  "dataset": {
+    "path": "C:\\Users\\rangb\\OneDrive\\Desktop\\XAI-Multi-Disease\\datasets\\raw\\processed.cleveland.data",
+    "sha256": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "rows_loaded": 303,
+    "duplicates_dropped": 0,
+    "rows_used": 303,
+    "class_counts": {
+      "0": 164,
+      "1": 139
+    },
+    "train_rows": 242,
+    "test_rows": 61
+  },
+  "settings": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv_folds": 5,
+    "class_weight": null,
+    "selection_metric": "roc_auc",
+    "tie_break_metric": "f1",
+    "logistic_regression_scaled": true,
+    "random_forest_scaled": false,
+    "hyperparameter_search": {
+      "enabled": true,
+      "method": "GridSearchCV inside nested stratified CV (outer and inner use the same fold settings)",
+      "scoring": "roc_auc",
+      "param_grids": {
+        "logistic_regression": {
+          "alpha": [
+            0.01,
+            0.03,
+            0.1,
+            0.3,
+            1.0,
+            3.0,
+            10.0,
+            30.0,
+            100.0
+          ],
+          "l1_ratio": [
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        "random_forest": {
+          "max_depth": [
+            null,
+            4,
+            8
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "max_features": [
+            "sqrt",
+            0.5
+          ]
+        }
+      },
+      "outer_fold_best_params": {
+        "logistic_regression": [
+          {
+            "alpha": 3.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 100.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 100.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 10.0,
+            "l1_ratio": 0.5
+          },
+          {
+            "alpha": 100.0,
+            "l1_ratio": 0.0
+          }
+        ],
+        "random_forest": [
+          {
+            "max_depth": 4,
+            "max_features": "sqrt",
+            "min_samples_leaf": 2
+          },
+          {
+            "max_depth": 4,
+            "max_features": "sqrt",
+            "min_samples_leaf": 8
+          },
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 8
+          },
+          {
+            "max_depth": 4,
+            "max_features": "sqrt",
+            "min_samples_leaf": 8
+          },
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 4
+          }
+        ]
+      }
+    }
+  },
+  "cv_summary": {
+    "logistic_regression": {
+      "accuracy_mean": 0.8222789115646257,
+      "accuracy_std": 0.021419458703758505,
+      "precision_mean": 0.8495871392035076,
+      "precision_std": 0.0322968338754943,
+      "recall_mean": 0.7470355731225297,
+      "recall_std": 0.06357373000939472,
+      "specificity_mean": 0.8851851851851851,
+      "specificity_std": 0.035050841023885365,
+      "f1_mean": 0.7927325118427242,
+      "f1_std": 0.03208026760903388,
+      "roc_auc_mean": 0.8968058511536773,
+      "roc_auc_std": 0.024581891457118393
+    },
+    "random_forest": {
+      "accuracy_mean": 0.8180272108843537,
+      "accuracy_std": 0.03612194453700584,
+      "precision_mean": 0.8187736185383244,
+      "precision_std": 0.05378002004241062,
+      "recall_mean": 0.782608695652174,
+      "recall_std": 0.0892878289186563,
+      "specificity_mean": 0.847008547008547,
+      "specificity_std": 0.06488975349094808,
+      "f1_mean": 0.7956740068442196,
+      "f1_std": 0.045755105547693714,
+      "roc_auc_mean": 0.8960361699492134,
+      "roc_auc_std": 0.025186737616006268
+    }
+  },
+  "chosen_model": "random_forest",
+  "selection_reason": "CV roc_auc within 0.005; picked higher CV f1",
+  "best_params": {
+    "max_depth": 4,
+    "max_features": "sqrt",
+    "min_samples_leaf": 2
+  },
+  "chosen_inner_cv_best_score": 0.8981729220859656,
+  "test_metrics": {
+    "accuracy": 0.8852459016393442,
+    "precision": 0.8387096774193549,
+    "recall": 0.9285714285714286,
+    "specificity": 0.8484848484848485,
+    "f1": 0.8813559322033898,
+    "roc_auc": 0.9534632034632036,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          28,
+          5
+        ],
+        [
+          2,
+          26
+        ]
+      ],
+      "tn": 28,
+      "fp": 5,
+      "fn": 2,
+      "tp": 26
+    },
+    "classification_report": {
+      "0": {
+        "precision": 0.9333333333333333,
+        "recall": 0.8484848484848485,
+        "f1-score": 0.8888888888888888,
+        "support": 33.0
+      },
+      "1": {
+        "precision": 0.8387096774193549,
+        "recall": 0.9285714285714286,
+        "f1-score": 0.8813559322033898,
+        "support": 28.0
+      },
+      "accuracy": 0.8852459016393442,
+      "macro avg": {
+        "precision": 0.886021505376344,
+        "recall": 0.8885281385281385,
+        "f1-score": 0.8851224105461393,
+        "support": 61.0
+      },
+      "weighted avg": {
+        "precision": 0.8898995240613432,
+        "recall": 0.8852459016393442,
+        "f1-score": 0.8854311382791517,
+        "support": 61.0
+      }
+    }
+  },
+  "global_shap_summary": {
+    "samples_explained": 61,
+    "top_features": [
+      {
+        "feature": "thal",
+        "mean_abs_shap": 0.11251632008546172
+      },
+      {
+        "feature": "ca",
+        "mean_abs_shap": 0.07508730286010773
+      },
+      {
+        "feature": "cp",
+        "mean_abs_shap": 0.06911107222115018
+      },
+      {
+        "feature": "oldpeak",
+        "mean_abs_shap": 0.03832511005899096
+      },
+      {
+        "feature": "slope",
+        "mean_abs_shap": 0.03712307329375481
+      }
+    ]
+  },
+  "notes": [
+    "'?' read as missing (ca and thal); imputed inside the pipeline.",
+    "Binary target: num > 0 -> 1."
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  }
+}

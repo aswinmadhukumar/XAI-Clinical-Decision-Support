@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+app.db
+data/*
+!data/.gitkeep
+models/*/cv_scores.csv
+.venv/

@@ -1,0 +1,60 @@
+{
+  "task": "heart",
+  "samples_explained": 61,
+  "background_samples": 100,
+  "base_value": 0.4488046162367353,
+  "feature_importance": [
+    {
+      "feature": "thal",
+      "mean_abs_shap": 0.11251632008546172
+    },
+    {
+      "feature": "ca",
+      "mean_abs_shap": 0.07508730286010773
+    },
+    {
+      "feature": "cp",
+      "mean_abs_shap": 0.06911107222115018
+    },
+    {
+      "feature": "oldpeak",
+      "mean_abs_shap": 0.03832511005899096
+    },
+    {
+      "feature": "slope",
+      "mean_abs_shap": 0.03712307329375481
+    },
+    {
+      "feature": "thalach",
+      "mean_abs_shap": 0.03276082482206983
+    },
+    {
+      "feature": "sex",
+      "mean_abs_shap": 0.021769679613157483
+    },
+    {
+      "feature": "exang",
+      "mean_abs_shap": 0.020573328971379583
+    },
+    {
+      "feature": "age",
+      "mean_abs_shap": 0.018399432766353183
+    },
+    {
+      "feature": "restecg",
+      "mean_abs_shap": 0.011798349916752765
+    },
+    {
+      "feature": "chol",
+      "mean_abs_shap": 0.010040908420196953
+    },
+    {
+      "feature": "trestbps",
+      "mean_abs_shap": 0.006125903152532329
+    },
+    {
+      "feature": "fbs",
+      "mean_abs_shap": 0.000696543589125403
+    }
+  ]
+}

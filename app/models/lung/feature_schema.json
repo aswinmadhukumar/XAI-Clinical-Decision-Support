@@ -1,0 +1,126 @@
+{
+  "feature_order": [
+    "AGE",
+    "SMOKING",
+    "YELLOW_FINGERS",
+    "ANXIETY",
+    "PEER_PRESSURE",
+    "CHRONIC DISEASE",
+    "FATIGUE",
+    "ALLERGY",
+    "WHEEZING",
+    "ALCOHOL CONSUMING",
+    "COUGHING",
+    "SHORTNESS OF BREATH",
+    "SWALLOWING DIFFICULTY",
+    "CHEST PAIN",
+    "GENDER"
+  ],
+  "features": {
+    "AGE": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 38.0,
+      "train_max": 87.0,
+      "train_median": 63.0
+    },
+    "SMOKING": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "YELLOW_FINGERS": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "ANXIETY": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 1.0
+    },
+    "PEER_PRESSURE": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 1.0
+    },
+    "CHRONIC DISEASE": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "FATIGUE": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "ALLERGY": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "WHEEZING": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "ALCOHOL CONSUMING": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "COUGHING": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "SHORTNESS OF BREATH": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "SWALLOWING DIFFICULTY": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 1.0
+    },
+    "CHEST PAIN": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 1.0,
+      "train_max": 2.0,
+      "train_median": 2.0
+    },
+    "GENDER": {
+      "type": "categorical",
+      "categories": [
+        "F",
+        "M"
+      ]
+    }
+  }
+}

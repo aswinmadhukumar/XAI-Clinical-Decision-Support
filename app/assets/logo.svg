@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="40" viewBox="0 0 220 40">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#g)"/>
+  <path d="M12 12 L28 28 M28 12 L12 28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="20" cy="20" r="2.6" fill="url(#g)" stroke="#fff" stroke-width="1.6"/>
+  <text x="48" y="19" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800"
+        fill="#0f172a" letter-spacing="0.3">XAI Clinical</text>
+  <text x="48" y="33" font-family="'Segoe UI', Arial, sans-serif" font-size="8.5" font-weight="600"
+        fill="#64748b" letter-spacing="0.5">EXPLAINABLE DECISION SUPPORT</text>
+</svg>

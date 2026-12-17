@@ -1,0 +1,260 @@
+{
+  "task": "diabetes",
+  "target": "Outcome",
+  "target_meaning": "Outcome = 1: diabetes recorded in the Pima dataset",
+  "feature_order": [
+    "Pregnancies",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "created_utc": "2026-12-12T17:06:37+00:00",
+  "dataset": {
+    "path": "C:\\Users\\rangb\\OneDrive\\Desktop\\XAI-Multi-Disease\\datasets\\raw\\diabetes.csv",
+    "sha256": "123ce738f394095a201da0f65c5e174cdcb19cdf5ec1535aee65e2b0e1e2aae2",
+    "rows_loaded": 768,
+    "duplicates_dropped": 0,
+    "rows_used": 768,
+    "class_counts": {
+      "0": 500,
+      "1": 268
+    },
+    "train_rows": 614,
+    "test_rows": 154
+  },
+  "settings": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv_folds": 5,
+    "class_weight": null,
+    "selection_metric": "roc_auc",
+    "tie_break_metric": "f1",
+    "logistic_regression_scaled": true,
+    "random_forest_scaled": false,
+    "hyperparameter_search": {
+      "enabled": true,
+      "method": "GridSearchCV inside nested stratified CV (outer and inner use the same fold settings)",
+      "scoring": "roc_auc",
+      "param_grids": {
+        "logistic_regression": {
+          "alpha": [
+            0.01,
+            0.03,
+            0.1,
+            0.3,
+            1.0,
+            3.0,
+            10.0,
+            30.0,
+            100.0
+          ],
+          "l1_ratio": [
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        "random_forest": {
+          "max_depth": [
+            null,
+            4,
+            8
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "max_features": [
+            "sqrt",
+            0.5
+          ]
+        }
+      },
+      "outer_fold_best_params": {
+        "logistic_regression": [
+          {
+            "alpha": 3.0,
+            "l1_ratio": 1.0
+          },
+          {
+            "alpha": 3.0,
+            "l1_ratio": 1.0
+          },
+          {
+            "alpha": 10.0,
+            "l1_ratio": 0.5
+          },
+          {
+            "alpha": 30.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 10.0,
+            "l1_ratio": 0.0
+          }
+        ],
+        "random_forest": [
+          {
+            "max_depth": 4,
+            "max_features": "sqrt",
+            "min_samples_leaf": 4
+          },
+          {
+            "max_depth": 8,
+            "max_features": "sqrt",
+            "min_samples_leaf": 8
+          },
+          {
+            "max_depth": 4,
+            "max_features": 0.5,
+            "min_samples_leaf": 2
+          },
+          {
+            "max_depth": 8,
+            "max_features": "sqrt",
+            "min_samples_leaf": 4
+          },
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 4
+          }
+        ]
+      }
+    }
+  },
+  "cv_summary": {
+    "logistic_regression": {
+      "accuracy_mean": 0.7865920298547249,
+      "accuracy_std": 0.022623615247019238,
+      "precision_mean": 0.7589815580393346,
+      "precision_std": 0.06390410822073424,
+      "recall_mean": 0.5747508305647842,
+      "recall_std": 0.017326783801203047,
+      "specificity_mean": 0.9,
+      "specificity_std": 0.03259601202601324,
+      "f1_mean": 0.6530762662341609,
+      "f1_std": 0.02866606682180008,
+      "roc_auc_mean": 0.8444449058693244,
+      "roc_auc_std": 0.016246235230712863
+    },
+    "random_forest": {
+      "accuracy_mean": 0.775249900039984,
+      "accuracy_std": 0.023273515928101268,
+      "precision_mean": 0.7336369336369337,
+      "precision_std": 0.07462083921461699,
+      "recall_mean": 0.5750830564784053,
+      "recall_std": 0.05563569064565927,
+      "specificity_mean": 0.8825,
+      "specificity_std": 0.0458257569495584,
+      "f1_mean": 0.6402519180121378,
+      "f1_std": 0.03333004142425894,
+      "roc_auc_mean": 0.8329291251384274,
+      "roc_auc_std": 0.01987929314839028
+    }
+  },
+  "chosen_model": "logistic_regression",
+  "selection_reason": "highest mean CV roc_auc",
+  "best_params": {
+    "alpha": 10.0,
+    "l1_ratio": 0.0
+  },
+  "chosen_inner_cv_best_score": 0.8443867663344408,
+  "test_metrics": {
+    "accuracy": 0.6883116883116883,
+    "precision": 0.5652173913043478,
+    "recall": 0.48148148148148145,
+    "specificity": 0.8,
+    "f1": 0.52,
+    "roc_auc": 0.8103703703703704,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          80,
+          20
+        ],
+        [
+          28,
+          26
+        ]
+      ],
+      "tn": 80,
+      "fp": 20,
+      "fn": 28,
+      "tp": 26
+    },
+    "classification_report": {
+      "0": {
+        "precision": 0.7407407407407407,
+        "recall": 0.8,
+        "f1-score": 0.7692307692307693,
+        "support": 100.0
+      },
+      "1": {
+        "precision": 0.5652173913043478,
+        "recall": 0.48148148148148145,
+        "f1-score": 0.52,
+        "support": 54.0
+      },
+      "accuracy": 0.6883116883116883,
+      "macro avg": {
+        "precision": 0.6529790660225443,
+        "recall": 0.6407407407407407,
+        "f1-score": 0.6446153846153846,
+        "support": 154.0
+      },
+      "weighted avg": {
+        "precision": 0.6791935922370705,
+        "recall": 0.6883116883116883,
+        "f1-score": 0.6818381618381619,
+        "support": 154.0
+      }
+    }
+  },
+  "global_shap_summary": {
+    "samples_explained": 100,
+    "top_features": [
+      {
+        "feature": "Glucose",
+        "mean_abs_shap": 0.15493412044756283
+      },
+      {
+        "feature": "BMI",
+        "mean_abs_shap": 0.07518459336992361
+      },
+      {
+        "feature": "Pregnancies",
+        "mean_abs_shap": 0.05036414121450296
+      },
+      {
+        "feature": "DiabetesPedigreeFunction",
+        "mean_abs_shap": 0.024923941385490186
+      },
+      {
+        "feature": "Age",
+        "mean_abs_shap": 0.020129597402375566
+      }
+    ]
+  },
+  "notes": [
+    "Zeros in Glucose, BloodPressure, SkinThickness, Insulin and BMI treated as missing."
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  }
+}

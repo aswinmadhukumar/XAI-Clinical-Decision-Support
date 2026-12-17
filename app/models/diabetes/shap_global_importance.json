@@ -1,0 +1,40 @@
+{
+  "task": "diabetes",
+  "samples_explained": 100,
+  "background_samples": 100,
+  "base_value": 0.3309270335911214,
+  "feature_importance": [
+    {
+      "feature": "Glucose",
+      "mean_abs_shap": 0.15493412044756283
+    },
+    {
+      "feature": "BMI",
+      "mean_abs_shap": 0.07518459336992361
+    },
+    {
+      "feature": "Pregnancies",
+      "mean_abs_shap": 0.05036414121450296
+    },
+    {
+      "feature": "DiabetesPedigreeFunction",
+      "mean_abs_shap": 0.024923941385490186
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.020129597402375566
+    },
+    {
+      "feature": "SkinThickness",
+      "mean_abs_shap": 0.006166173426998157
+    },
+    {
+      "feature": "BloodPressure",
+      "mean_abs_shap": 0.0004488984682714402
+    },
+    {
+      "feature": "Insulin",
+      "mean_abs_shap": 0.0003374637204389374
+    }
+  ]
+}

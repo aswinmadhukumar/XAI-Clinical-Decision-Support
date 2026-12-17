@@ -1,0 +1,70 @@
+{
+  "feature_order": [
+    "Pregnancies",
+    "DiabetesPedigreeFunction",
+    "Age",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI"
+  ],
+  "features": {
+    "Pregnancies": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.0,
+      "train_max": 17.0,
+      "train_median": 3.0
+    },
+    "DiabetesPedigreeFunction": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 0.084,
+      "train_max": 2.329,
+      "train_median": 0.3825
+    },
+    "Age": {
+      "type": "numeric",
+      "zero_means_missing": false,
+      "train_min": 21.0,
+      "train_max": 81.0,
+      "train_median": 29.0
+    },
+    "Glucose": {
+      "type": "numeric",
+      "zero_means_missing": true,
+      "train_min": 0.0,
+      "train_max": 199.0,
+      "train_median": 117.0
+    },
+    "BloodPressure": {
+      "type": "numeric",
+      "zero_means_missing": true,
+      "train_min": 0.0,
+      "train_max": 122.0,
+      "train_median": 72.0
+    },
+    "SkinThickness": {
+      "type": "numeric",
+      "zero_means_missing": true,
+      "train_min": 0.0,
+      "train_max": 99.0,
+      "train_median": 23.0
+    },
+    "Insulin": {
+      "type": "numeric",
+      "zero_means_missing": true,
+      "train_min": 0.0,
+      "train_max": 744.0,
+      "train_median": 40.5
+    },
+    "BMI": {
+      "type": "numeric",
+      "zero_means_missing": true,
+      "train_min": 0.0,
+      "train_max": 67.1,
+      "train_median": 32.3
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "task": "lung",
+  "target": "LUNG_CANCER",
+  "target_meaning": "LUNG_CANCER = YES as recorded in the Kaggle survey file (not a diagnosis)",
+  "feature_order": [
+    "AGE",
+    "SMOKING",
+    "YELLOW_FINGERS",
+    "ANXIETY",
+    "PEER_PRESSURE",
+    "CHRONIC DISEASE",
+    "FATIGUE",
+    "ALLERGY",
+    "WHEEZING",
+    "ALCOHOL CONSUMING",
+    "COUGHING",
+    "SHORTNESS OF BREATH",
+    "SWALLOWING DIFFICULTY",
+    "CHEST PAIN",
+    "GENDER"
+  ],
+  "created_utc": "2026-12-12T17:16:24+00:00",
+  "dataset": {
+    "path": "C:\\Users\\rangb\\OneDrive\\Desktop\\XAI-Multi-Disease\\datasets\\raw\\survey_lung_cancer.csv",
+    "sha256": "4ae438a5cfac3742491552749fedea29fb0a92680609d1c51dcfd9abcc9bea7a",
+    "rows_loaded": 309,
+    "duplicates_dropped": 33,
+    "rows_used": 276,
+    "class_counts": {
+      "0": 38,
+      "1": 238
+    },
+    "train_rows": 220,
+    "test_rows": 56
+  },
+  "settings": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv_folds": 5,
+    "class_weight": "balanced",
+    "selection_metric": "roc_auc",
+    "tie_break_metric": "f1",
+    "logistic_regression_scaled": true,
+    "random_forest_scaled": false,
+    "hyperparameter_search": {
+      "enabled": true,
+      "method": "GridSearchCV inside nested stratified CV (outer and inner use the same fold settings)",
+      "scoring": "roc_auc",
+      "param_grids": {
+        "logistic_regression": {
+          "alpha": [
+            0.01,
+            0.03,
+            0.1,
+            0.3,
+            1.0,
+            3.0,
+            10.0,
+            30.0,
+            100.0
+          ],
+          "l1_ratio": [
+            0.0,
+            0.5,
+            1.0
+          ]
+        },
+        "random_forest": {
+          "max_depth": [
+            null,
+            4,
+            8
+          ],
+          "min_samples_leaf": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "max_features": [
+            "sqrt",
+            0.5
+          ]
+        }
+      },
+      "outer_fold_best_params": {
+        "logistic_regression": [
+          {
+            "alpha": 3.0,
+            "l1_ratio": 0.5
+          },
+          {
+            "alpha": 10.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 10.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 10.0,
+            "l1_ratio": 0.0
+          },
+          {
+            "alpha": 30.0,
+            "l1_ratio": 0.0
+          }
+        ],
+        "random_forest": [
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 4
+          },
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 2
+          },
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 4
+          },
+          {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 2
+          },
+          {
+            "max_depth": 4,
+            "max_features": "sqrt",
+            "min_samples_leaf": 8
+          }
+        ]
+      }
+    }
+  },
+  "cv_summary": {
+    "logistic_regression": {
+      "accuracy_mean": 0.8454545454545455,
+      "accuracy_std": 0.03636363636363636,
+      "precision_mean": 0.9591979786287187,
+      "precision_std": 0.01290896227206675,
+      "recall_mean": 0.8578947368421052,
+      "recall_std": 0.04588314677411235,
+      "specificity_mean": 0.7666666666666666,
+      "specificity_std": 0.08164965809277264,
+      "f1_mean": 0.9049405479265641,
+      "f1_std": 0.024631135222512233,
+      "roc_auc_mean": 0.9285087719298246,
+      "roc_auc_std": 0.025332507154725688
+    },
+    "random_forest": {
+      "accuracy_mean": 0.8681818181818182,
+      "accuracy_std": 0.04165977904505305,
+      "precision_mean": 0.9359745609839999,
+      "precision_std": 0.024364728004373764,
+      "recall_mean": 0.9105263157894739,
+      "recall_std": 0.04880851839734582,
+      "specificity_mean": 0.6,
+      "specificity_std": 0.16996731711975951,
+      "f1_mean": 0.9221608017077705,
+      "f1_std": 0.02621461525831612,
+      "roc_auc_mean": 0.8850877192982456,
+      "roc_auc_std": 0.045105123270815596
+    }
+  },
+  "chosen_model": "logistic_regression",
+  "selection_reason": "highest mean CV roc_auc",
+  "best_params": {
+    "alpha": 30.0,
+    "l1_ratio": 0.0
+  },
+  "chosen_inner_cv_best_score": 0.9333333333333332,
+  "test_metrics": {
+    "accuracy": 0.8928571428571429,
+    "precision": 1.0,
+    "recall": 0.875,
+    "specificity": 1.0,
+    "f1": 0.9333333333333333,
+    "roc_auc": 0.9713541666666666,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          6,
+          42
+        ]
+      ],
+      "tn": 8,
+      "fp": 0,
+      "fn": 6,
+      "tp": 42
+    },
+    "classification_report": {
+      "0": {
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1-score": 0.7272727272727273,
+        "support": 8.0
+      },
+      "1": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1-score": 0.9333333333333333,
+        "support": 48.0
+      },
+      "accuracy": 0.8928571428571429,
+      "macro avg": {
+        "precision": 0.7857142857142857,
+        "recall": 0.9375,
+        "f1-score": 0.8303030303030303,
+        "support": 56.0
+      },
+      "weighted avg": {
+        "precision": 0.9387755102040816,
+        "recall": 0.8928571428571429,
+        "f1-score": 0.9038961038961039,
+        "support": 56.0
+      }
+    }
+  },
+  "global_shap_summary": {
+    "samples_explained": 56,
+    "top_features": [
+      {
+        "feature": "ALLERGY",
+        "mean_abs_shap": 0.08033784119089837
+      },
+      {
+        "feature": "CHRONIC DISEASE",
+        "mean_abs_shap": 0.06849266199499252
+      },
+      {
+        "feature": "ALCOHOL CONSUMING",
+        "mean_abs_shap": 0.06468753485287652
+      },
+      {
+        "feature": "PEER_PRESSURE",
+        "mean_abs_shap": 0.058924960411292845
+      },
+      {
+        "feature": "SWALLOWING DIFFICULTY",
+        "mean_abs_shap": 0.05779158669932133
+      }
+    ]
+  },
+  "notes": [
+    "Predicts the survey's recorded LUNG_CANCER label only; not a clinical diagnosis.",
+    "Symptom columns use the file's coding (1 = no, 2 = yes).",
+    "Exact duplicate rows dropped before the split."
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "scikit-learn": "1.10.0",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  }
+}
