@@ -1,0 +1,2 @@
+# Keep dataset bytes identical on every machine (checksums in DATASET_SOURCES.md)
+datasets/raw/* -text

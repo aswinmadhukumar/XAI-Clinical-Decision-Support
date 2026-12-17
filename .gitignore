@@ -23,6 +23,11 @@ app/data/*
 !app/data/.gitkeep
 datasets/raw/*
 !datasets/raw/.gitkeep
+# Public benchmark files; sources and licenses in datasets/DATASET_SOURCES.md
+!datasets/raw/diabetes.csv
+!datasets/raw/processed.cleveland.data
+!datasets/raw/heart-disease.names
+!datasets/raw/survey_lung_cancer.csv
 datasets/processed/*
 !datasets/processed/.gitkeep
 app/models/*/cv_scores.csv
